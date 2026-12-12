@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fathy — 5-Day Muscle-Building Program</title>
+<meta name="theme-color" content="#FBF9F6">
+<meta name="description" content="Five-day muscle-building program for Fathy, with per-set weights, a rest timer, a hand-switched deload and a weekly check-in.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fathy Program">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+<div id="root"></div>
+<div id="boot-error" hidden style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;max-width:560px;margin:48px auto;padding:0 20px;color:#1c1c1c;line-height:1.5">
+  <h1 style="font-size:20px;margin:0 0 12px">This page could not start</h1>
+  <p style="margin:0 0 8px">The app did not load in this browser. Check the connection and open the link again, or try Chrome or Safari.</p>
+  <p dir="rtl" style="margin:0 0 12px">الصفحة مشتغلتش على المتصفح ده. اتأكد من الإنترنت وافتح اللينك تاني، أو جرّب Chrome أو Safari.</p>
+  <p id="boot-detail" style="margin:0;font-size:12px;color:#8a8a8a;word-break:break-word"></p>
+  <p style="margin:12px 0 0"><button onclick="location.reload()" style="font:inherit;padding:10px 16px;border-radius:8px;border:1px solid #d8d5cf;background:#fff;cursor:pointer">Try again · حاول تاني</button></p>
+</div>
+<noscript><p style="max-width:560px;margin:48px auto;padding:0 20px;font-family:-apple-system,Helvetica,Arial,sans-serif">This app needs JavaScript. Please enable it and reload.<br><span dir="rtl">التطبيق محتاج JavaScript.</span></p></noscript>
+<script>
+(function () {
+  var shown = false;
+  function fail(message) {
+    if (shown) return;
+    var root = document.getElementById('root');
+    if (root && root.childElementCount) return;
+    shown = true;
+    var box = document.getElementById('boot-error');
+    if (box) box.hidden = false;
+    var detail = document.getElementById('boot-detail');
+    if (detail && message) detail.textContent = String(message).slice(0, 300);
+  }
+  window.addEventListener('error', function (event) { fail(event.message || 'Script error'); });
+  window.addEventListener('unhandledrejection', function (event) {
+    fail((event.reason && event.reason.message) || 'Unhandled error');
+  });
+  setTimeout(function () { fail(''); }, 8000);
+})();
+</script>
+<script type="module" src="./assets/app.js"></script>
+</body>
+</html>
