@@ -1,4 +1,4 @@
-const VERSION = "fathy-dark-1";
+const VERSION = "fathy-dark-2";
 const ASSETS = ["./index.html","./manifest.webmanifest","./icon.svg","./icon-180.png","./icon-512.png","./assets/app.js","./assets/app.css","./assets/dark.css","./assets/Inter-var.woff2","./assets/InstrumentSerif-400.woff2","./assets/GT-America-Standard-Bold.woff2","./assets/GT-America-Standard-Medium.woff2","./assets/GT-America-Standard-Regular.woff2","./assets/SeasonMix-Medium.woff2","./assets/SeasonMix-Regular.woff2"];
 
 self.addEventListener('install', (event) => {
@@ -24,6 +24,17 @@ self.addEventListener('fetch', (event) => {
     if (url.origin !== self.location.origin) return;
     event.respondWith((async () => {
         const cache = await caches.open(VERSION);
+        if (request.mode === 'navigate') {
+            try {
+                const fresh = await fetch(request);
+                if (fresh && fresh.ok) cache.put(request, fresh.clone());
+                return fresh;
+            } catch {
+                const cached = await cache.match(request, { ignoreSearch: true });
+                const shell = await cache.match('./index.html');
+                return cached || shell || Response.error();
+            }
+        }
         const hit = await cache.match(request, { ignoreSearch: true });
         if (hit) return hit;
         try {
