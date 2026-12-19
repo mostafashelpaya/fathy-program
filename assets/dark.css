@@ -1,0 +1,119 @@
+/* Dark theme — the same look as the coaching site: #0b0e13 ground, one green
+   accent, Inter for text and Instrument Serif for headings.
+   Colour, type and motion only. Layout, features and saved weights are untouched. */
+
+@font-face {
+    font-family: 'Instrument Serif';
+    src: url('./InstrumentSerif-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'InterVar';
+    src: url('./Inter-var.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+
+    --background: 220 30% 6%;
+    --background-2: #0b0e13;
+    --background-3: #12161c;
+    --foreground: 150 9% 95%;
+    --card: 220 24% 8%;
+    --card-foreground: 150 9% 95%;
+    --popover: 220 24% 9%;
+    --popover-foreground: 150 9% 95%;
+    --primary: 160 84% 40%;
+    --primary-foreground: 220 30% 6%;
+    --secondary: 220 20% 12%;
+    --secondary-foreground: 150 9% 95%;
+    --muted: 220 20% 12%;
+    --muted-foreground: 220 9% 66%;
+    --accent: 160 84% 40%;
+    --accent-foreground: 220 30% 6%;
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 10% 22%;
+    --input: 220 10% 22%;
+    --ring: 160 84% 40%;
+    --radius: .75rem;
+
+    --text-primary: #f1f4f3;
+    --text-secondary: rgba(241, 244, 243, .62);
+    --text-tertiary: rgba(241, 244, 243, .38);
+    --text-placeholder: rgba(241, 244, 243, .3);
+    --hover: rgba(241, 244, 243, .06);
+    --active: rgba(241, 244, 243, .1);
+    --selected: rgba(241, 244, 243, .08);
+    --badge: rgba(241, 244, 243, .08);
+    --loading: rgba(241, 244, 243, .08);
+
+    --ds-background-1: #12161c;
+    --ds-background-2: #0b0e13;
+    --ds-background-3: #1c222a;
+    --ds-page: #0b0e13;
+    --ds-foreground-1: #f1f4f3;
+    --ds-foreground-2: rgba(241, 244, 243, .72);
+    --ds-foreground-3: rgba(241, 244, 243, .5);
+    --ds-foreground-4: rgba(241, 244, 243, .2);
+    --ds-foreground-5: rgba(241, 244, 243, .06);
+    --ds-ink: #f1f4f3;
+    --ds-ink-2: rgba(241, 244, 243, .72);
+    --ds-ink-3: rgba(241, 244, 243, .5);
+    --ds-hairline: rgba(241, 244, 243, .14);
+    --ds-primary: #12b981;
+    --ds-on-primary: #0b0e13;
+    --ds-success: #12b981;
+    --ds-success-wash: rgba(18, 185, 129, .12);
+    --ds-teal: #12b981;
+    --ds-muted: #161b22;
+    --ds-raised: #161b22;
+    --ds-scrim: rgba(3, 6, 10, .72);
+    --ds-ring: 0 0 0 1px rgba(241, 244, 243, .08);
+    --ds-elevation-0: 0 1px 2px rgba(0, 0, 0, .4);
+    --ds-elevation-1: 0 2px 6px rgba(0, 0, 0, .45);
+    --ds-elevation-2: 0 0 0 1px rgba(241, 244, 243, .08), 0 10px 24px rgba(0, 0, 0, .5);
+    --ds-elevation-3: 0 16px 48px rgba(0, 0, 0, .6);
+    --ds-lift: 0 1px 2px rgba(0, 0, 0, .4);
+    --ds-font-display: 'Instrument Serif', Georgia, serif;
+    --ds-font-text: 'InterVar', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --file-font-display: var(--ds-font-display);
+    --file-font-text: var(--ds-font-text);
+    --file-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+html, body {
+    background: #0b0e13;
+    color: #f1f4f3;
+    font-family: 'InterVar', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .file-title, .file-group-head h2, .fathy-h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+}
+
+/* the one literal green in the old sheet */
+[class*="text-[#0e7a5b]"], .text-\[\#0e7a5b\] { color: #12b981; }
+
+/* figures and clips are drawn dark-on-white: invert them for the dark ground */
+img[src*="figure"], img[src*="anatomy"], img[src*="pose"], video {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* screen changes: a short fade-and-lift, never a jump, never a blocked tap */
+@keyframes screen-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fathy-page > * { animation: screen-in .22s cubic-bezier(.2, .7, .2, 1) both; }
+a, button { transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .12s ease; }
+button:active, a.file-button:active { transform: scale(.99); }
+
+@media (prefers-reduced-motion: reduce) {
+    .fathy-page > * { animation: none; }
+    a, button { transition: none; }
+}

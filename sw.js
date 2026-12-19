@@ -1,5 +1,5 @@
-const VERSION = "fathy-6d714b4f2c1b";
-const ASSETS = ["./index.html","./manifest.webmanifest","./icon.svg","./icon-180.png","./icon-512.png","./assets/app.js","./assets/app.css","./assets/GT-America-Standard-Bold.woff2","./assets/GT-America-Standard-Medium.woff2","./assets/GT-America-Standard-Regular.woff2","./assets/SeasonMix-Medium.woff2","./assets/SeasonMix-Regular.woff2"];
+const VERSION = "fathy-dark-1";
+const ASSETS = ["./index.html","./manifest.webmanifest","./icon.svg","./icon-180.png","./icon-512.png","./assets/app.js","./assets/app.css","./assets/dark.css","./assets/Inter-var.woff2","./assets/InstrumentSerif-400.woff2","./assets/GT-America-Standard-Bold.woff2","./assets/GT-America-Standard-Medium.woff2","./assets/GT-America-Standard-Regular.woff2","./assets/SeasonMix-Medium.woff2","./assets/SeasonMix-Regular.woff2"];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
