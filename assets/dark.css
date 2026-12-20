@@ -369,17 +369,17 @@ body{font-family:var(--c-sans)}
   position:fixed!important;inset:0 0 auto 0;z-index:60;
   margin:0!important;max-width:none!important;
   padding:8px 18px 9px!important;
-  background:var(--c-bg);
+  background:var(--c-bg)!important;
   border-bottom:1px solid var(--c-line);
-  color:var(--c-muted);
-  font:400 11.5px/1.4 var(--c-sans);
-  text-align:left;
+  color:var(--c-muted)!important;
+  font:400 12px/1.45 var(--c-sans)!important;
+  text-align:left!important;
 }
 .ms-personal .ms-ar{
   display:block;margin-top:1px;
-  color:var(--c-muted);
-  font:400 11.5px/1.5 var(--c-ar);
-  text-align:left;
+  color:var(--c-muted)!important;
+  font:400 12px/1.5 var(--c-ar)!important;
+  text-align:left!important;
 }
 #root{top:var(--ms-nh,0px)!important;height:calc(var(--app-height,100%) - var(--ms-nh,0px))!important}
 /* the sticky bar is fully opaque: nothing shows through it at any width */
