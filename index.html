@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fathy — 5-Day Muscle-Building Program</title>
@@ -15,9 +16,14 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="stylesheet" href="./assets/app.css">
 <link rel="stylesheet" href="./assets/dark.css">
+<style>
+.ms-ar{display:block;color:#adc0bc;font:400 13px/1.5 Arial,sans-serif;text-align:left}.ms-personal,.ms-activate{margin:16px auto;max-width:650px;padding:14px 18px;color:#d4e7de;font-size:14px}.ms-activate{position:fixed;z-index:2147483000;left:12px;right:12px;top:12px;margin:0 auto;box-shadow:0 10px 40px #0009}.ms-activate,.ms-exercise{border:1px solid #344247;border-radius:16px;background:#141c20}.ms-exercise{margin:18px 0;padding:16px;color:#eef5f1}.ms-exercise h2{font-size:20px;margin:10px 0 0}.ms-purpose,.ms-hint{margin:0 0 9px}.ms-purpose{font-size:15px}.ms-hint{color:#b7c7c2;font-size:13px}.ms-row{display:grid;grid-template-columns:24px minmax(46px,1fr) minmax(44px,.78fr) minmax(67px,1.4fr) 44px;gap:6px;align-items:center;min-height:58px;border-top:1px solid #344247}.ms-head{min-height:42px;border-top:none;color:#bbcac6;font-size:12px}.ms-head .ms-ar{font-size:11px}.ms-last{font-size:12px;color:#b7c7c2;overflow-wrap:anywhere}.ms-edit,.ms-tick{width:100%;min-height:46px;background:#0e1518;color:#ebf4ef;border:1px solid #495b60;border-radius:8px;text-align:center;font:inherit;min-width:0}.ms-edit{font-size:16px;padding:4px}.ms-tick[aria-pressed=true]{background:#17382c;color:#8de1bf;border-color:#628f7e}.ms-finish{background:#8de1bf;color:#0d261e;border:0;border-radius:10px;min-height:54px;width:100%;margin-top:10px;font:700 16px system-ui;cursor:pointer}.ms-finish:disabled{opacity:.7;cursor:default}.ms-finish .ms-ar{text-align:center;color:inherit;font-weight:700}.ms-status{padding:9px 12px;border-radius:8px;background:#392f24;color:#f9eac4;margin:9px 0 0;font-size:13px}.ms-status[data-state=confirmed]{background:#19382e;color:#d3f8e9}.ms-status .ms-ar{color:inherit}.ms-finish:focus-visible,.ms-edit:focus-visible,.ms-tick:focus-visible{outline:2px solid #8de1bf;outline-offset:2px}.fathy-log[hidden],.ms-activate[hidden],.ms-activate button[hidden],.ms-status[hidden]{display:none!important}@media(max-width:350px){.ms-exercise{padding:9px}.ms-row{gap:3px;grid-template-columns:17px minmax(44px,1fr) 44px minmax(55px,1fr) 44px}}
+</style>
 </head>
 <body>
+<section hidden id="ms-activation" class="ms-activate"><p role="status"></p><button hidden class="ms-finish" type="button" onclick="this.parentNode.hidden=true">Close<span class="ms-ar" lang="ar" dir="rtl">اقفل</span></button></section>
 <div id="root"></div>
+<p class="ms-personal">This program is for you. Please don’t share your link.<span class="ms-ar" lang="ar" dir="rtl">البرنامج ده ليك إنت. من فضلك ما تشاركش اللينك.</span></p>
 <div id="boot-error" hidden style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;max-width:560px;margin:48px auto;padding:0 20px;color:#f1f4f3;line-height:1.5">
   <h1 style="font-size:20px;margin:0 0 12px">This page could not start</h1>
   <p style="margin:0 0 8px">The app did not load in this browser. Check the connection and open the link again, or try Chrome or Safari.</p>
@@ -44,6 +50,177 @@
     fail((event.reason && event.reason.message) || 'Unhandled error');
   });
   setTimeout(function () { fail(''); }, 8000);
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const endpoint = 'https://script.google.com/macros/s/AKfycbzU8SDOdU8M7uGgC0BfpSRMS-fnSVY1jRWLKyOQr6sn7TQDm0nUjqaq4Xjv4g73KwxkLA/exec';
+  const prefix = 'ms.fathy.log.v3.';
+  const keySlot = prefix + 'device';
+  const rowsPrefix = prefix + 'exercise.';
+  const held = new Set();
+  let retryTimer = 0, backoff = 15000, running = false, activationOnThisLoad = false;
+  const fragment = /^#coach-key=([0-9a-f]{64})$/.exec(location.hash);
+  if (fragment) {
+    history.replaceState(null, '', '#/');
+    try { set(keySlot,{key:fragment[1],active:true}); activationOnThisLoad=true; } catch (_) {}
+  }
+  function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (_) { return null; } }
+  function set(k, value) { localStorage.setItem(k, JSON.stringify(value)); }
+  function device() { return get(keySlot); }
+  function day() {
+    const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const p = Object.fromEntries(parts.map(q=>[q.type,q.value]));
+    return p.year+'-'+p.month+'-'+p.day;
+  }
+  function bilingual(el, en, ar) {
+    el.replaceChildren(document.createTextNode(en));
+    const b = document.createElement('span'); b.className = 'ms-ar'; b.lang = 'ar'; b.dir = 'rtl'; b.textContent = ar; el.append(b); return el;
+  }
+  function node(tag, parent, cls) { const x=document.createElement(tag); if(cls) x.className=cls; parent.append(x); return x; }
+  function button(parent, cls, en, ar) { const x=node('button',parent,cls); x.type='button'; return bilingual(x,en,ar); }
+  async function request(payload) {
+    const timer = new AbortController(); const id=setTimeout(()=>timer.abort(),15000);
+    try {
+      const r=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:timer.signal});
+      if (!r.ok) throw Error('response'); return await r.json();
+    } finally {clearTimeout(id);}
+  }
+  function schedule() {
+    if (retryTimer) return;
+    retryTimer=setTimeout(()=>{retryTimer=0;void sync();},backoff);
+    backoff=Math.min(backoff*2,900000);
+  }
+  async function sync() {
+    const saved=device(); if (!saved?.active || running) return;
+    running=true;
+    try {
+      for(const k of Object.keys(localStorage).filter(k=>k.startsWith(rowsPrefix))) {
+        const x=get(k);const group=x?.current;
+        if(!group?.entries || group.refused || group.entries.every(e=>e.confirmed))continue;
+        for(const entry of group.entries) {
+          if(entry.confirmed)continue;
+          let reply;
+          try { reply=await request({...entry.payload,key:saved.key}); }
+          catch (_) { schedule();break; }
+          const fresh=get(k);
+          if(fresh?.current?.id!==group.id)break;
+          const item=fresh.current.entries.find(e=>e.payload.entryId===entry.payload.entryId);
+          if(reply.ok===true && reply.entryId===entry.payload.entryId) {
+            item.confirmed=true;backoff=15000;
+            if(fresh.current.entries.every(e=>e.confirmed))fresh.previous=fresh.current.entries.map(e=>e.payload);
+          } else if(['unauthorized','invalid_entry','invalid_request','entry_conflict'].includes(reply.error)) {
+            fresh.current.refused=reply.error;
+          } else { schedule();break; }
+          try {set(k,fresh);} catch(_) {schedule();break;}
+          window.dispatchEvent(new Event('ms-fathy-log-state'));
+          if(fresh.current.refused)break;
+        }
+      }
+    } finally {running=false;}
+  }
+  function showActivation() {
+    if (!fragment) return;
+    const panel = document.getElementById('ms-activation'); panel.hidden=false;
+    const msg=panel.querySelector('[role=status]');
+    if (activationOnThisLoad) {
+      bilingual(msg,'Logging is enabled on this device.','تسجيل السِتات اتفعّل على الجهاز ده.');
+      setTimeout(()=>{panel.hidden=true;},2600);
+    } else {
+      bilingual(msg,'Could not enable logging on this device. Open your private link again to retry.','التفعيل ما اتحفظش على الجهاز ده. افتح اللينك الخاص تاني عشان تجرب.');
+      panel.querySelector('button').hidden=false;
+    }
+  }
+  function value(x) { return x.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٫,]/g,'.').trim(); }
+  function draw(original, exercise, route) {
+    const setCount=original.querySelectorAll('.fathy-set-row').length;
+    if(!setCount || original.dataset.msLog) return;
+    original.dataset.msLog='true'; original.hidden=true;
+    const panel=document.createElement('section'); panel.className='ms-exercise';panel._msOriginal=original;original.after(panel);
+    bilingual(node('p',panel,'ms-purpose'),'Log your weights so your coach can see them.','سجّل الأوزان اللي لعبت بيها عشان الكوتش يشوفها.');
+    bilingual(node('h2',panel),'Your sets','السِتات بتاعتك');
+    bilingual(node('p',panel,'ms-hint'),'Tap a number to edit. Use 0 for bodyweight.','اضغط على الرقم عشان تعدّله. لو بتتمرّن بوزن جسمك اكتب صفر.');
+    const key=rowsPrefix+exercise.normalize('NFKC').trim().toLowerCase();
+    const hdr=node('div',panel,'ms-row ms-head');
+    [['Set','سِت'],['kg','الوزن'],['Reps','العدّات'],['Last time','آخر مرة'],['Done','خلصت']].forEach(a=>bilingual(node('span',hdr),...a));
+    const saved=get(key);const cur=saved?.current;
+    const active=cur && (cur.date===day() || cur.entries.some(e=>!e.confirmed));
+    const history=(active?cur.prior:saved?.previous)||[];
+    const rows=[];
+    for(let i=0;i<setCount;i++) {
+      const line=node('div',panel,'ms-row');const n=i+1;node('b',line).textContent=n;
+      const w=node('input',line,'ms-edit'),r=node('input',line,'ms-edit');
+      w.inputMode='decimal'; w.setAttribute('aria-label','Weight for set '+n);w.placeholder='kg';
+      r.inputMode='numeric';r.setAttribute('aria-label','Reps for set '+n);r.placeholder='reps';
+      const prev=history.find(s=>s.set===n), recent=active&&cur.entries.find(e=>e.payload.set===n)?.payload;
+      w.value=recent?.weightKg??prev?.weightKg??'';r.value=recent?.reps??prev?.reps??'';
+      node('span',line,'ms-last').textContent=prev?`${prev.weightKg} kg × ${prev.reps}`:'–';
+      const tick=node('button',line,'ms-tick');tick.type='button';tick.textContent=recent?'✓':'○';tick.setAttribute('aria-label','Mark set '+n);tick.setAttribute('aria-pressed',String(!!recent));
+      tick.addEventListener('click',()=>{const yes=tick.getAttribute('aria-pressed')!=='true';tick.setAttribute('aria-pressed',String(yes));tick.textContent=yes?'✓':'○';});
+      rows.push({n,w,r,tick});
+    }
+    const submit=button(panel,'ms-finish','Finish exercise','خلصت التمرين');
+    const status=node('p',panel,'ms-status'); status.setAttribute('role','status');
+    let wasActive=false;
+    function update() {
+      if(!panel.isConnected)return;
+      const c=get(key)?.current;
+      const current=c&&(c.date===day()||c.entries.some(e=>!e.confirmed));
+      if(!current) {if(!wasActive)status.hidden=true;return;}
+      wasActive=true;submit.disabled=true;status.hidden=false;
+      rows.forEach(({w,r,tick})=>{w.disabled=true;r.disabled=true;tick.disabled=true;});
+      const total=c.entries.length, checked=c.entries.filter(e=>e.confirmed).length;
+      if(checked===total) {status.dataset.state='confirmed';bilingual(status,'All '+total+' sets sent to your coach.','كل السِتات وصلت للكوتش.');}
+      else if(c.refused) {status.dataset.state='queued';bilingual(status,`${checked} of ${total} sets sent. The rest are on your phone and need attention.`,'في سِتات لسه على موبايلك وما اتبعتتش.');}
+      else {status.dataset.state='queued';bilingual(status,checked?`${checked} of ${total} sets sent. We’ll retry the rest.`:'Saved on your phone. We’ll retry sending.','اتحفظ على موبايلك. هنجرب نبعت تاني.');}
+    }
+    submit.addEventListener('click',async()=>{
+      if(held.has(key)||submit.disabled)return;held.add(key);
+      const save=()=>{
+        const db=get(key)||{}; const c=db.current;
+        if(c&&(c.date===day()||c.entries.some(e=>!e.confirmed))){update();return;}
+        status.hidden=false;status.dataset.state='queued';
+        if(!device()?.active){bilingual(status,'Open your private invitation to turn on sending.','افتح دعوتك الخاصة عشان تفعّل إرسال السِتات.');return;}
+        const marked=rows.filter(x=>x.tick.getAttribute('aria-pressed')==='true');
+        if(!marked.length){bilingual(status,'Mark the sets you finished first.','علّم على السِتات اللي خلصتها الأول.');return;}
+        const entries=[];const completedAt=new Date().toISOString();
+        for(const x of marked) {
+          const weight=value(x.w.value),reps=value(x.r.value);
+          if(!/^\d+(?:\.\d{1,3})?$/.test(weight)||+weight>1000||!/^\d+$/.test(reps)||+reps<1||+reps>500){bilingual(status,'Enter a valid weight and reps for every marked set.','اكتب الوزن والعدّات صح لكل سِت علّمت عليه.');return;}
+          entries.push({confirmed:false,payload:{entryId:crypto.randomUUID(),exercise,set:x.n,weightKg:+weight,reps:+reps,completedAt}});
+        }
+        set(key,{...db,current:{id:crypto.randomUUID(),date:day(),prior:db.previous||[],entries}});
+        update();void sync();
+      };
+      try{if(navigator.locks)await navigator.locks.request(key,save);else save();}
+      catch(_){status.hidden=false;bilingual(status,'Could not save on this phone. Try again before leaving.','ما اتحفظش على الموبايل. جرّب تاني قبل ما تقفل.');}
+      finally{held.delete(key);}
+    });
+    const listener=()=>{if(panel.isConnected)update();else window.removeEventListener('ms-fathy-log-state',listener);};
+    window.addEventListener('ms-fathy-log-state',listener);update();
+  }
+  function scan() {
+    const log=document.querySelector('#root .fathy-log'); const title=document.querySelector('#root .fathy-h1');
+    const route=/^#\/exercise-([0-9]+-[0-9]+)$/.exec(location.hash);
+    for (const panel of document.querySelectorAll('.ms-exercise')) if (panel._msOriginal!==log || !route || !device()?.active) panel.remove();
+    if(!device()?.active)return;
+    if(log&&title&&route)draw(log,title.textContent.trim(),route[1]);
+    // The existing app predates syncing, so remove its local-only wording.
+    const root=document.getElementById('root');
+    for(const el of root.querySelectorAll('footer,.fathy-footer,.fathy-foot')) {
+      if(!el.textContent.includes('Weights you log stay on this device.'))continue;
+      for(const part of [...el.childNodes]) {
+        if(part.nodeType===3 && part.nodeValue.includes('Weights you log stay on this device.'))part.nodeValue=part.nodeValue.replace('Weights you log stay on this device.','');
+        else if(part.nodeType===1 && part.childElementCount===0 && part.textContent.includes('الأوزان اللي بتسجلها بتتحفظ على تليفونك بس.')) part.textContent=part.textContent.replace('الأوزان اللي بتسجلها بتتحفظ على تليفونك بس.','');
+      }
+    }
+  }
+  showActivation();
+  new MutationObserver(scan).observe(document.getElementById('root'),{childList:true,subtree:true});
+  addEventListener('ms-fathy-log-state',scan);
+  addEventListener('online',()=>void sync());addEventListener('pageshow',()=>void sync());
+  addEventListener('hashchange',()=>queueMicrotask(scan));void sync();
 })();
 </script>
 <script type="module" src="./assets/app.js"></script>
