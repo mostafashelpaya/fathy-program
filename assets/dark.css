@@ -118,7 +118,6 @@ button:active, a.file-button:active { transform: scale(.99); }
     a, button { transition: none; }
 }
 
-
 /* ===== Console direction (B) — presentation only ===== */
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
@@ -340,3 +339,11 @@ body{font-family:var(--c-sans)}
 #root .rail-head-ar{margin-left:auto!important}
 #root .file-nav a{min-height:56px!important;align-items:center!important}
 #root .file-nav a .rc{margin-left:auto!important;padding-left:6px}
+
+/* eyebrows: English and Arabic as two runs with air between them */
+.fathy-timer-label,.fathy-log-label{display:flex!important;align-items:baseline!important;gap:9px!important;flex-wrap:wrap}
+.fathy-timer-label .fathy-ar-inline,.fathy-log-label .fathy-ar-inline{text-transform:none!important;letter-spacing:0!important;
+  direction:rtl!important;unicode-bidi:isolate!important;font-family:var(--c-sans,inherit)}
+.fathy-sets-head>span{display:inline-flex!important;align-items:baseline!important;gap:6px!important}
+.fathy-sets-head .fathy-ar-inline{unicode-bidi:isolate!important}
+.fathy-fact dt,.fathy-fact .fathy-fact-en{unicode-bidi:isolate}
