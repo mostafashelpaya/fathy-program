@@ -352,3 +352,11 @@ body{font-family:var(--c-sans)}
 .fathy-timer-label .fathy-ar-inline:before,.fathy-log-label .fathy-ar-inline:before,
 .fathy-sets-head .fathy-ar-inline:before{content:none!important;margin:0!important}
 .fathy-timer-label .fathy-ar-inline,.fathy-log-label .fathy-ar-inline,.fathy-sets-head .fathy-ar-inline{margin-inline-start:0!important}
+
+/* one rule for the whole class of defects: no middot separator, a real gap instead */
+.fathy-ar-inline:before{content:none!important;margin:0!important}
+.fathy-ar-inline{margin-inline-start:7px!important}
+/* fact values: the Arabic value sits under its English value, at the block's own edge */
+.fathy-page .fathy-fact dd{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+.fathy-page .fathy-fact-value-ar{display:block!important;direction:rtl!important;text-align:left!important;
+  margin:0!important;font-size:12px!important;line-height:1.5!important;color:var(--ds-ink-4,#9a9496)!important}
