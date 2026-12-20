@@ -334,3 +334,9 @@ body{font-family:var(--c-sans)}
   #root .sess-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--c-ink-2);padding:3px 6px}
   #root .sess-row b{font-family:var(--c-mono);font-size:12.5px;color:var(--c-ink)}
 }
+
+/* rail polish */
+#root .rail-head{justify-content:space-between!important;gap:10px!important}
+#root .rail-head-ar{margin-left:auto!important}
+#root .file-nav a{min-height:56px!important;align-items:center!important}
+#root .file-nav a .rc{margin-left:auto!important;padding-left:6px}
