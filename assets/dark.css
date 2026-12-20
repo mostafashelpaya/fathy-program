@@ -117,3 +117,197 @@ button:active, a.file-button:active { transform: scale(.99); }
     .fathy-page > * { animation: none; }
     a, button { transition: none; }
 }
+
+
+/* ===== Console direction (B) — presentation only ===== */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --c-bg:#0b0e10; --c-panel:#14181b; --c-panel-2:#181d21;
+  --c-line:#232a2e; --c-line-2:#2b343a;
+  --c-ink:#e9efec; --c-ink-2:#b9c6c1; --c-muted:#82948e;
+  --c-mint:#8de1bf; --c-green:#17b486;
+  --c-sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --c-ar:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --c-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+html,body{background:var(--c-bg)!important;color:var(--c-ink)}
+body{font-family:var(--c-sans)}
+#root{max-width:none!important;padding:0!important;margin:0!important}
+
+/* shell */
+#root > .file-card{
+  max-width:1180px!important;margin:0 auto!important;padding:0 14px 56px!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;
+}
+/* top bar */
+#root .file-header{
+  position:sticky;top:0;z-index:30;margin:0 -14px;padding:11px 14px;
+  background:rgba(11,14,16,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--c-line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+#root .file-title{font-family:var(--c-sans)!important;font-size:15px!important;font-weight:800!important;letter-spacing:-.01em;margin:0;line-height:1.2}
+#root .file-title::before{content:"MS";display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:9px;
+  background:linear-gradient(160deg,#1d3a31,#14181b);border:1px solid #2c4a40;color:var(--c-mint);font:800 11px var(--c-sans);letter-spacing:.06em;vertical-align:middle}
+#root .file-fact{font-family:var(--c-mono)!important;font-size:10.5px!important;letter-spacing:.02em;color:var(--c-muted)!important;margin:0!important;order:3;flex-basis:100%}
+#root .file-intro{display:none!important}
+#root .fathy-ar-title{font-family:var(--c-ar);font-size:12.5px;color:var(--c-muted);margin:-4px 0 0;order:2}
+#root .fathy-coach{display:none!important}
+
+/* nav: pills on phones, sidebar on laptops */
+#root .file-nav{
+  display:flex;gap:8px;overflow-x:auto;padding:2px 0 2px;margin:0 -14px 0;padding-left:14px;padding-right:14px;
+  scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent);
+}
+#root .file-nav::-webkit-scrollbar{display:none}
+#root .file-nav a{
+  flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;
+  background:var(--c-panel);border:1px solid var(--c-line);border-radius:12px;
+  padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--c-ink-2);white-space:nowrap;
+}
+#root .file-nav a.active{background:linear-gradient(160deg,#17322a,#14181b);border-color:#2e5346;color:#fff}
+
+/* cards */
+#root .fathy-page{display:grid;gap:14px;align-content:start;min-width:0}
+#root .fathy-page > *{min-width:0}
+#root .file-group,#root .fathy-page > section,#root .fathy-page > .file-card{
+  background:var(--c-panel);border:1px solid var(--c-line);border-radius:16px;padding:16px!important;margin:0!important;
+}
+#root .file-group-head{margin:0 0 12px}
+#root .file-group-label{font-family:var(--c-mono);font-size:10px!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--c-muted)!important;margin:0 0 6px!important}
+#root .file-group-heading,#root .file-group-head h2{font-family:var(--c-sans)!important;font-size:19px!important;font-weight:800!important;letter-spacing:-.01em;color:var(--c-ink)!important;margin:0!important;line-height:1.2}
+#root .fathy-ar-under,#root .fathy-ar-block{font-family:var(--c-ar)!important;font-size:12px!important;color:var(--c-muted)!important;margin:3px 0 0!important;text-align:left}
+
+/* facts */
+#root .fathy-facts{display:grid!important;grid-template-columns:minmax(0,1fr);gap:0;margin:0!important}
+#root .fathy-fact{display:grid!important;grid-template-columns:minmax(0,1fr);gap:2px;padding:11px 0;border-bottom:1px solid var(--c-line)}
+#root .fathy-fact:last-child{border-bottom:0}
+#root .fathy-fact dt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#root .fathy-fact-en{font-family:var(--c-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted)}
+#root .fathy-fact-ar{font-family:var(--c-ar);font-size:11px;color:#5f6f6a;direction:rtl}
+#root .fathy-fact dd{margin:0!important;font-size:13.5px;font-weight:600;color:var(--c-ink)}
+#root .fathy-fact-value-ar{font-family:var(--c-ar);font-size:11.5px;font-weight:400;color:var(--c-muted);margin-top:1px}
+
+/* exercise rows */
+#root .fathy-list{list-style:none;margin:0!important;padding:0!important;display:grid;gap:2px}
+#root .fathy-exrow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px;
+  padding:11px 6px!important;border-bottom:1px solid var(--c-line);text-decoration:none;color:var(--c-ink);border-radius:8px}
+#root .fathy-exrow:last-child{border-bottom:0}
+#root .fathy-exrow:hover{background:var(--c-panel-2)}
+#root .fathy-num{font-family:var(--c-mono);font-size:11px;color:var(--c-muted);font-weight:500}
+#root .fathy-en{font-size:13.5px;font-weight:700;display:block;color:var(--c-ink)}
+#root .fathy-ar{font-family:var(--c-ar);font-size:11px;color:var(--c-muted);display:block;margin-top:1px;text-align:left}
+#root .fathy-dose{font-family:var(--c-mono);font-size:10.5px;color:var(--c-muted);text-align:right;white-space:nowrap}
+#root .fathy-open{color:var(--c-mint);font-size:14px}
+
+/* tables */
+#root .file-table{width:100%;border-collapse:collapse;margin:4px 0 0!important;table-layout:fixed}
+#root .file-table th,#root .file-table td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--c-line);font-size:12px;vertical-align:top}
+#root .file-table thead th{font-family:var(--c-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted)}
+#root .file-table thead th:first-child{width:15%}
+#root .file-table .file-strong{font-weight:700;color:var(--c-ink)}
+#root .file-table .file-secondary{font-family:var(--c-mono);font-size:10px;color:#5f6f6a;margin-left:8px}
+#root .file-table tbody th{font-weight:600;color:var(--c-muted);font-size:11px;white-space:nowrap}
+#root .file-table .file-cell-label{display:none}
+#root .file-caption{font-size:11.5px;color:var(--c-muted);margin:8px 0 0}
+
+/* body copy + callouts */
+#root .fathy-body{font-size:13.5px;line-height:1.6;color:var(--c-ink-2);margin:0 0 10px}
+#root .fathy-body:last-child{margin-bottom:0}
+#root .fathy-note-small{font-size:11.5px;color:var(--c-muted);margin:6px 0 0}
+#root .file-callout,#root .file-bar{background:var(--c-panel-2);border:1px solid var(--c-line-2);border-radius:12px;padding:12px 14px;margin:10px 0 0}
+#root .file-closing{font-size:11px;color:var(--c-muted);text-align:center;padding:8px 0 0}
+
+/* exercise page */
+#root .fathy-back{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--c-ink-2);
+  text-decoration:none;background:var(--c-panel);border:1px solid var(--c-line);border-radius:999px;padding:6px 11px;justify-self:start}
+#root .fathy-h1{font-family:var(--c-sans)!important;font-size:25px!important;font-weight:800!important;letter-spacing:-.015em;margin:2px 0 0!important;line-height:1.15;color:var(--c-ink)}
+#root .fathy-ar-h{font-family:var(--c-ar)!important;font-size:13px!important;color:var(--c-muted)!important;margin:3px 0 0!important}
+#root .fathy-exlink{display:inline-flex;align-items:center;gap:7px;text-decoration:none;margin-top:10px;
+  background:rgba(141,225,191,.08);border:1px solid #3a4a3f;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--c-mint)}
+#root .fathy-exlink-ar{font-family:var(--c-ar);font-size:11px;color:var(--c-mint);opacity:.8}
+#root .fathy-figure{background:var(--c-panel-2)!important;border:1px solid var(--c-line)!important;border-radius:14px;padding:10px!important;margin:12px 0 0!important;display:grid;place-items:center}
+#root .fathy-figure svg{width:100%;max-width:420px;height:auto;max-height:230px}
+#root .fathy-timer{background:var(--c-panel-2)!important;border:1px solid var(--c-line-2)!important;border-radius:14px;padding:13px 14px!important;margin:12px 0 0!important;display:grid;gap:6px}
+#root .fathy-timer-label{font-family:var(--c-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted)}
+#root .fathy-timer-time{font-family:var(--c-mono);font-size:38px;font-weight:600;letter-spacing:-.02em;color:var(--c-ink);font-variant-numeric:tabular-nums;line-height:1.05}
+#root .fathy-timer-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+#root .fathy-timer-row button{flex:1 1 auto;min-height:40px}
+#root .fathy-sets{background:var(--c-panel-2)!important;border:1px solid var(--c-line-2)!important;border-radius:14px;padding:12px 14px!important;margin:12px 0 0!important}
+#root .fathy-sets-head{font-family:var(--c-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted);margin:0 0 8px}
+#root .fathy-set-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:5px 0}
+#root .fathy-set-n{font-family:var(--c-mono);font-size:11px;color:var(--c-muted)}
+#root .fathy-input,#root .ms-edit{background:#0e1518!important;border:1px solid #3a4a4f!important;border-radius:9px!important;color:var(--c-ink)!important;
+  font-family:var(--c-mono)!important;font-size:15px!important;min-height:42px!important;text-align:center!important;padding:4px!important;width:100%!important}
+#root .fathy-rest{font-size:11.5px;color:var(--c-muted);margin:8px 0 0}
+#root .fathy-log-label{font-family:var(--c-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted)}
+#root .fathy-log{background:var(--c-panel-2);border:1px solid var(--c-line-2);border-radius:14px;padding:12px 14px;margin:12px 0 0}
+
+/* buttons */
+#root .file-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;
+  border:1px solid var(--c-line-2);background:var(--c-panel-2);color:var(--c-ink);font-family:var(--c-sans);
+  font-weight:700;font-size:13px;padding:10px 14px;text-decoration:none;cursor:pointer}
+#root .file-button.is-compact{font-size:12px;padding:8px 11px;min-height:38px}
+#root .file-button .fathy-ar-inline,#root .file-button span{font-family:var(--c-ar);font-size:11px;font-weight:500;color:var(--c-muted)}
+
+/* the real logging panel */
+.ms-exercise{border-color:var(--c-line-2)!important;background:var(--c-panel)!important;border-radius:16px!important;padding:16px!important;margin:12px 0 0!important;color:var(--c-ink)!important}
+.ms-exercise h2{font-family:var(--c-sans)!important;font-size:17px!important;font-weight:800!important;letter-spacing:-.01em;margin:2px 0 8px!important}
+.ms-purpose{font-size:12.5px!important;color:var(--c-muted)!important}
+.ms-hint{font-size:11.5px!important;color:var(--c-muted)!important}
+.ms-row{border-top:1px solid var(--c-line)!important;min-height:54px!important;gap:8px!important}
+.ms-head{font-family:var(--c-mono)!important;font-size:10px!important;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted)!important;border-top:0!important}
+.ms-last{font-family:var(--c-mono)!important;font-size:11px!important;color:var(--c-muted)!important}
+.ms-tick{background:#0e1518!important;border:1px solid #3a4a4f!important;border-radius:9px!important;min-height:42px!important;color:var(--c-ink-2)!important}
+.ms-tick[aria-pressed=true]{background:#17382c!important;color:var(--c-mint)!important;border-color:#628f7e!important}
+.ms-finish{background:var(--c-green)!important;color:#04140e!important;border-radius:11px!important;min-height:48px!important;
+  font-family:var(--c-sans)!important;font-weight:800!important;font-size:14px!important;margin-top:12px!important}
+.ms-finish .ms-ar{font-family:var(--c-ar)!important;font-size:11px!important;font-weight:600!important;color:#04140e!important}
+.ms-status{border-radius:10px!important;font-size:12px!important;padding:10px 12px!important}
+.ms-status[data-state=confirmed]{background:#17382c!important;color:#d3f8e9!important;border:1px solid #2e5346}
+.ms-status:not([data-state=confirmed]){background:#241f18!important;color:#f0e0c0!important;border:1px solid #4a3d2c}
+.ms-ar{font-family:var(--c-ar)!important;font-size:11.5px!important;color:inherit!important;opacity:.75}
+
+/* laptops: sidebar + wide main */
+@media (min-width:1000px){
+  #root > .file-card{grid-template-columns:300px minmax(0,1fr)!important;column-gap:14px}
+  #root .file-header{grid-column:1/-1;margin:0;padding:12px 0;border-bottom:0}
+  #root .file-title::before{width:34px;height:34px;font-size:12px}
+  #root .file-title{font-size:16px!important}
+  #root .file-fact{order:0;flex-basis:auto;margin-left:44px!important;margin-top:-16px!important}
+  #root .fathy-ar-title,#root .fathy-coach{grid-column:1/-1}
+  #root .file-nav{grid-column:1;flex-direction:column;overflow:visible;margin:0;padding:14px;gap:4px;
+    background:var(--c-panel);border:1px solid var(--c-line);border-radius:16px;position:sticky;top:14px;align-self:start;
+    -webkit-mask-image:none;mask-image:none}
+  #root .file-nav a{border:0;background:transparent;border-radius:10px;padding:10px;font-size:13px;color:var(--c-ink-2)}
+  #root .file-nav a.active{background:var(--c-panel-2);box-shadow:inset 2px 0 0 var(--c-mint);color:#fff}
+  #root .fathy-page{grid-column:2}
+  #root .fathy-facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+  #root .fathy-fact:nth-last-child(2){border-bottom:0}
+}
+
+/* --- pass 2 fixes --- */
+#root .fathy-num{width:auto!important;height:auto!important;min-width:0!important;background:none!important;border-radius:0!important;
+  color:var(--c-muted)!important;font:500 11px var(--c-mono)!important;justify-content:flex-start!important;display:block!important}
+#root .fathy-exrow{grid-template-areas:"num names dose"!important;grid-template-columns:26px minmax(0,1fr) auto!important;
+  gap:2px 12px!important;padding:12px 10px!important;border:0!important;border-bottom:1px solid var(--c-line)!important;border-radius:8px!important}
+#root .fathy-open{display:none!important}
+#root .file-nav a{gap:8px!important;display:flex!important;align-items:center!important}
+#root .file-header{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#root .file-title{flex:1 1 auto;min-width:0}
+#root .file-fact{flex:0 0 auto!important;order:0!important;flex-basis:auto!important;border:1px solid var(--c-line-2);
+  border-radius:999px;padding:5px 10px;background:var(--c-panel)}
+#root .fathy-ar-title{flex-basis:100%;order:5;margin:0!important}
+@media (min-width:1000px){
+  #root .file-header{padding:14px 0}
+  #root .fathy-ar-title{order:5;margin-top:-2px!important}
+}
+
+#root .file-nav a{gap:10px!important}
+#root .file-nav a>span+*,#root .file-nav a>b{margin-left:0}
+#root .fathy-nav a .fathy-num,#root .fathy-nav a span:first-child{font-family:var(--c-mono);font-size:10.5px;color:var(--c-muted);min-width:14px;display:inline-block}
+
+#root .fathy-ar-h,#root .fathy-ar-title{text-align:left!important;direction:rtl}
+#root .fathy-figure{max-width:620px}
+@media (max-width:999px){#root .file-fact{display:none!important}}
