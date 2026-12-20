@@ -15,7 +15,7 @@
     if (text != null) x.textContent = text;
     return x;
   }
-  function ar(x, text) { x.lang = 'ar'; x.dir = 'rtl'; return x; }
+  function ar(x, text) { x.lang = 'ar'; x.dir = 'rtl'; if (text != null) x.textContent = text; return x; }
   function build() {
     var nav = document.querySelector('#root .file-nav');
     if (!nav) return;
