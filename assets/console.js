@@ -1,0 +1,59 @@
+/* Console decoration: week rail, day numbers, Arabic names, counts, session card.
+   Presentation only. Reads the page it is on; never touches storage, keys or sending. */
+(function () {
+  'use strict';
+  var DAYS = [
+    { n: 1, en: 'Push', ar: 'دفع', c: '7 ex' },
+    { n: 2, en: 'Pull', ar: 'سحب', c: '7 ex' },
+    { n: 3, en: 'Legs + Abs', ar: 'أرجل + بطن', c: '7 ex' },
+    { n: 4, en: 'Upper', ar: 'علوي', c: '7 ex' },
+    { n: 5, en: 'Lower', ar: 'سفلي', c: '7 ex' }
+  ];
+  function el(tag, cls, text) {
+    var x = document.createElement(tag);
+    if (cls) x.className = cls;
+    if (text != null) x.textContent = text;
+    return x;
+  }
+  function ar(x, text) { x.lang = 'ar'; x.dir = 'rtl'; return x; }
+  function build() {
+    var nav = document.querySelector('#root .file-nav');
+    if (!nav) return;
+    if (nav.dataset.railBuilt === '1' && nav.querySelector('.sess')) return;
+    nav.dataset.railBuilt = '1';
+    var head = el('p', 'rail-head');
+    head.appendChild(el('span', null, 'This week'));
+    head.appendChild(ar(el('span', 'rail-head-ar'), 'الأسبوع'));
+    nav.insertBefore(head, nav.firstChild);
+    [].slice.call(nav.querySelectorAll('a')).forEach(function (a) {
+      if (a.dataset.railDay) return;
+      var m = /^(\d)\s+(.+)$/.exec((a.textContent || '').trim());
+      if (!m) { a.classList.add('rail-plain'); return; }
+      var d = DAYS[+m[1] - 1];
+      if (!d) return;
+      a.dataset.railDay = String(d.n);
+      while (a.firstChild) a.removeChild(a.firstChild);
+      a.appendChild(el('b', 'rn', '0' + d.n));
+      var mid = el('span', 'rmid');
+      mid.appendChild(el('span', 'ren', d.en));
+      mid.appendChild(ar(el('span', 'rar'), d.ar));
+      a.appendChild(mid);
+      a.appendChild(el('span', 'rc', d.c));
+    });
+    if (!nav.querySelector('.sess')) {
+      var card = el('div', 'sess');
+      card.appendChild(el('p', 'sess-h', 'Sessions'));
+      [['Working sets', '101'], ['Length', '60–80 min'], ['Deload', 'Off']].forEach(function (r) {
+        var row = el('div', 'sess-row');
+        row.appendChild(el('span', null, r[0]));
+        row.appendChild(el('b', null, r[1]));
+        card.appendChild(row);
+      });
+      nav.appendChild(card);
+    }
+  }
+  var root = document.getElementById('root');
+  if (root) new MutationObserver(function () { build(); }).observe(root, { childList: true, subtree: true });
+  addEventListener('hashchange', function () { setTimeout(build, 60); });
+  build();
+})();
