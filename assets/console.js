@@ -57,3 +57,20 @@
   addEventListener('hashchange', function () { setTimeout(build, 60); });
   build();
 })();
+
+/* The share notice sits in <body> under the fixed app. Report its real height so
+   the app can start below it. Presentation only: no storage, no keys, no sending. */
+(function () {
+  'use strict';
+  function measure() {
+    var n = document.querySelector('.ms-personal');
+    var h = n ? Math.ceil(n.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty('--ms-nh', h + 'px');
+  }
+  measure();
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  setTimeout(measure, 300);
+  setTimeout(measure, 1200);
+})();
