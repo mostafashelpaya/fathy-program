@@ -347,3 +347,8 @@ body{font-family:var(--c-sans)}
 .fathy-sets-head>span{display:inline-flex!important;align-items:baseline!important;gap:6px!important}
 .fathy-sets-head .fathy-ar-inline{unicode-bidi:isolate!important}
 .fathy-fact dt,.fathy-fact .fathy-fact-en{unicode-bidi:isolate}
+
+/* the app's middot separator is replaced by the gap above */
+.fathy-timer-label .fathy-ar-inline:before,.fathy-log-label .fathy-ar-inline:before,
+.fathy-sets-head .fathy-ar-inline:before{content:none!important;margin:0!important}
+.fathy-timer-label .fathy-ar-inline,.fathy-log-label .fathy-ar-inline,.fathy-sets-head .fathy-ar-inline{margin-inline-start:0!important}
