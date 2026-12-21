@@ -74,3 +74,15 @@
   setTimeout(measure, 300);
   setTimeout(measure, 1200);
 })();
+
+/* two-digit numbers, the same counter the other two use */
+(function(){
+  function pad(){[].forEach.call(document.querySelectorAll('.fathy-num'),function(n){
+    var t=(n.textContent||'').trim();
+    if(/^[0-9]$/.test(t)) n.textContent='0'+t;
+  });}
+  if(document.readyState!=='loading') pad(); else document.addEventListener('DOMContentLoaded',pad);
+  var r=document.getElementById('root');
+  if(r) new MutationObserver(pad).observe(r,{childList:true,subtree:true});
+  setTimeout(pad,400); setTimeout(pad,1200);
+})();
