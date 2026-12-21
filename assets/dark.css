@@ -375,3 +375,10 @@ body{font-family:var(--c-sans)}
 .ms-personal{position:fixed!important;top:0;left:0;right:0;margin:0!important;z-index:70;
   background:var(--c-bg,#0b0e10)!important;border-bottom:1px solid rgba(255,255,255,.08)}
 #root{top:var(--ms-nh)!important}
+
+/* the program goal card, the same card the other two carry */
+#root .file-intro{display:block!important;background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
+  border-radius:14px!important;padding:12px 14px!important;margin:12px 0 0!important;
+  font-size:12.5px!important;line-height:1.5!important;color:var(--c-ink-2)!important}
+#root .fathy-exrow{align-items:start!important}
+#root .fathy-num{margin-top:2px}
