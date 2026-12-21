@@ -86,3 +86,30 @@
   if(r) new MutationObserver(pad).observe(r,{childList:true,subtree:true});
   setTimeout(pad,400); setTimeout(pad,1200);
 })();
+/* sets / reps / rest: the same three tiles the other two pages use */
+(function(){
+  function wrapPair(dl,nodes){
+    if(nodes.length<2) return;
+    var d=document.createElement('div'); d.className='tile';
+    dl.insertBefore(d,nodes[0]);
+    nodes.forEach(function(n){d.appendChild(n);});
+  }
+  function tile(){
+    [].forEach.call(document.querySelectorAll('#root dl.fathy-facts'),function(dl){
+      if(dl.dataset.tiled==='1') return;
+      var kids=[].slice.call(dl.children);
+      if(!kids.length||kids[0].tagName!=='DT') return;
+      var pair=[];
+      kids.forEach(function(k){
+        if(k.tagName==='DT'){ if(pair.length) wrapPair(dl,pair); pair=[k]; }
+        else pair.push(k);
+      });
+      if(pair.length) wrapPair(dl,pair);
+      dl.dataset.tiled='1';
+    });
+  }
+  if(document.readyState!=='loading') tile(); else document.addEventListener('DOMContentLoaded',tile);
+  var r=document.getElementById('root');
+  if(r) new MutationObserver(tile).observe(r,{childList:true,subtree:true});
+  setTimeout(tile,500);
+})();
