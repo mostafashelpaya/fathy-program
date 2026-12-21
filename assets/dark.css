@@ -370,3 +370,8 @@ body{font-family:var(--c-sans)}
     margin:0 0 0 auto!important;order:0!important;flex:0 0 auto!important;flex-basis:auto!important;
     align-self:flex-start;text-align:right;line-height:1.4}
 }
+
+/* --- the notice strip becomes the fixed opaque strip the gym page carries --- */
+.ms-personal{position:fixed!important;top:0;left:0;right:0;margin:0!important;z-index:70;
+  background:var(--c-bg,#0b0e10)!important;border-bottom:1px solid rgba(255,255,255,.08)}
+#root{top:var(--ms-nh)!important}
