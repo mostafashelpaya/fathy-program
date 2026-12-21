@@ -361,29 +361,12 @@ body{font-family:var(--c-sans)}
 .fathy-page .fathy-fact-value-ar{display:block!important;direction:rtl!important;text-align:left!important;
   margin:0!important;font-size:12px!important;line-height:1.5!important;color:var(--ds-ink-4,#9a9496)!important}
 
-/* --- top strip: the app's own "don't share your link" notice lives in <body>,
-   behind the fixed app, so it showed through the sticky bar. Surface it as a slim
-   opaque strip and start the app below it. --ms-nh is the strip's real height,
-   measured by console.js. --- */
-.ms-personal{
-  position:fixed!important;inset:0 0 auto 0;z-index:60;
-  margin:0!important;max-width:none!important;
-  padding:8px 18px 9px!important;
-  background:var(--c-bg)!important;
-  border-bottom:1px solid var(--c-line);
-  color:var(--c-muted)!important;
-  font:400 12px/1.45 var(--c-sans)!important;
-  text-align:left!important;
-}
-.ms-personal .ms-ar{
-  display:block;margin-top:1px;
-  color:var(--c-muted)!important;
-  font:400 12px/1.5 var(--c-ar)!important;
-  text-align:left!important;
-}
-#root{top:var(--ms-nh,0px)!important;height:calc(var(--app-height,100%) - var(--ms-nh,0px))!important}
-/* the sticky bar is fully opaque: nothing shows through it at any width */
-#root .file-header{
-  background:var(--c-bg)!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+/* --- unify the header meta with the other two pages: one mono line, laptop only --- */
+@media (max-width:599px){#root .file-fact{display:none!important}}
+@media (min-width:600px){
+  #root .file-fact{display:block!important;font-family:var(--c-mono)!important;font-size:10px!important;
+    letter-spacing:.1em!important;text-transform:uppercase;color:var(--c-muted)!important;
+    border:0!important;background:none!important;padding:0!important;border-radius:0!important;
+    margin:0 0 0 auto!important;order:0!important;flex:0 0 auto!important;flex-basis:auto!important;
+    align-self:flex-start;text-align:right;line-height:1.4}
 }
