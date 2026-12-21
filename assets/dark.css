@@ -382,3 +382,21 @@ body{font-family:var(--c-sans)}
   font-size:12.5px!important;line-height:1.5!important;color:var(--c-ink-2)!important}
 #root .fathy-exrow{align-items:start!important}
 #root .fathy-num{margin-top:2px}
+
+/* the sets / reps / rest numbers, in the same three tiles the other two use */
+#root .fathy-facts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;margin:12px 0!important;border:0!important;padding:0!important}
+#root .fathy-facts .tile{background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
+  border-radius:12px!important;padding:10px 12px!important;display:flex!important;flex-direction:column!important;gap:2px!important}
+#root .fathy-facts .tile dd{margin:0!important;font-size:18px!important;font-weight:700!important;color:var(--c-ink)!important;order:1}
+#root .fathy-facts .tile dt{order:2;font-size:11px!important;color:var(--c-muted)!important;font-weight:500!important}
+#root .fathy-exlink{display:flex!important;align-items:center!important;gap:8px!important;
+  margin:10px 0!important;padding:10px 12px!important;border-radius:10px!important;
+  border:1px solid rgba(141,225,191,.35)!important;background:rgba(141,225,191,.08)!important;
+  color:var(--c-mint)!important;font-size:12.5px!important;font-weight:600!important;text-decoration:none!important}
+#root .fathy-exlink span{color:inherit!important;font-size:12.5px!important}
+#root .fathy-back{display:inline-flex!important;align-items:center!important;gap:6px!important;
+  margin:2px 0 10px!important;padding:7px 12px!important;border-radius:999px!important;
+  border:1px solid var(--c-line-2)!important;background:var(--c-panel)!important;
+  font-size:12px!important;color:var(--c-ink-2)!important;text-decoration:none!important}
+#root .fathy-h1{font-size:22px!important;font-weight:800!important;margin:0 0 4px!important}
