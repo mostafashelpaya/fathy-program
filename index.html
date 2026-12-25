@@ -19,6 +19,37 @@
 <style>
 .ms-ar{display:block;color:#adc0bc;font:400 13px/1.5 Arial,sans-serif;text-align:left}.ms-personal,.ms-activate{margin:16px auto;max-width:650px;padding:14px 18px;color:#d4e7de;font-size:14px}.ms-activate{position:fixed;z-index:2147483000;left:12px;right:12px;top:12px;margin:0 auto;box-shadow:0 10px 40px #0009}.ms-activate,.ms-exercise{border:1px solid #344247;border-radius:16px;background:#141c20}.ms-exercise{margin:18px 0;padding:16px;color:#eef5f1}.ms-exercise h2{font-size:20px;margin:10px 0 0}.ms-purpose,.ms-hint{margin:0 0 9px}.ms-purpose{font-size:15px}.ms-hint{color:#b7c7c2;font-size:13px}.ms-row{display:grid;grid-template-columns:24px minmax(46px,1fr) minmax(44px,.78fr) minmax(67px,1.4fr) 44px;gap:6px;align-items:center;min-height:58px;border-top:1px solid #344247}.ms-head{min-height:42px;border-top:none;color:#bbcac6;font-size:12px}.ms-head .ms-ar{font-size:11px}.ms-last{font-size:12px;color:#b7c7c2;overflow-wrap:anywhere}.ms-edit,.ms-tick{width:100%;min-height:46px;background:#0e1518;color:#ebf4ef;border:1px solid #495b60;border-radius:8px;text-align:center;font:inherit;min-width:0}.ms-edit{font-size:16px;padding:4px}.ms-tick[aria-pressed=true]{background:#17382c;color:#8de1bf;border-color:#628f7e}.ms-finish{background:#8de1bf;color:#0d261e;border:0;border-radius:10px;min-height:54px;width:100%;margin-top:10px;font:700 16px system-ui;cursor:pointer}.ms-finish:disabled{opacity:.7;cursor:default}.ms-finish .ms-ar{text-align:center;color:inherit;font-weight:700}.ms-status{padding:9px 12px;border-radius:8px;background:#392f24;color:#f9eac4;margin:9px 0 0;font-size:13px}.ms-status[data-state=confirmed]{background:#19382e;color:#d3f8e9}.ms-status .ms-ar{color:inherit}.ms-finish:focus-visible,.ms-edit:focus-visible,.ms-tick:focus-visible{outline:2px solid #8de1bf;outline-offset:2px}.fathy-log[hidden],.ms-activate[hidden],.ms-activate button[hidden],.ms-status[hidden]{display:none!important}@media(max-width:350px){.ms-exercise{padding:9px}.ms-row{gap:3px;grid-template-columns:17px minmax(44px,1fr) 44px minmax(55px,1fr) 44px}}
 </style>
+<style id="c2f">
+/* C2 quiet card — warm near-black, bronze hairlines, quiet type */
+.fathy-page{color:#f2ece1}
+.fathy-h1{font-size:19px!important;font-weight:500!important;letter-spacing:.002em!important;color:#f2ece1!important}
+.fathy-ar-h{font-size:12px!important;color:#9d9080!important}
+.fathy-meta{font-size:9.5px!important;letter-spacing:.13em!important;text-transform:uppercase!important;color:#8c7a5d!important}
+.fathy-list{list-style:none;padding:0}
+.fathy-list li{border-bottom:1px solid rgba(226,192,138,.09)!important}
+.fathy-list li:last-child{border-bottom:0!important}
+.fathy-exrow{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.fathy-num{font-size:10px!important;letter-spacing:.12em!important;color:#8c7a5d!important;font-weight:500!important}
+.fathy-en{font-size:15px!important;font-weight:500!important;color:#f2ece1!important;letter-spacing:.002em!important}
+.fathy-ar{font-size:11.5px!important;color:#9d9080!important}
+.fathy-dose{font-size:12px!important;color:#c2a97f!important;font-variant-numeric:tabular-nums}
+.fathy-rest{font-size:9.5px!important;letter-spacing:.11em!important;text-transform:uppercase!important;color:#7d7264!important}
+.fathy-open{font-size:9.5px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#9a8b74!important}
+.fathy-back{font-size:10px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#9a8b74!important;text-decoration:none!important}
+.fathy-timer{border:1px solid rgba(226,192,138,.19)!important;border-radius:10px!important;background:#171310!important;color:#f0e4cf!important;box-shadow:none!important}
+.fathy-timer-time{font-size:22px!important;font-weight:500!important;color:#f0e4cf!important;font-variant-numeric:tabular-nums}
+.fathy-timer-label{font-size:11px!important;letter-spacing:.11em!important;text-transform:uppercase!important;color:#9a8b74!important}
+.fathy-timer-done{color:#c2a97f!important}
+.fathy-sets-head{font-size:9.5px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#8c7a5d!important}
+.fathy-set-n{color:#9a8b74!important}
+.fathy-input{background:#171310!important;border:1px solid rgba(226,192,138,.18)!important;border-radius:6px!important;color:#f0e4cf!important}
+.fathy-exlink{font-size:11.5px!important;color:#bda37c!important;text-decoration:none!important;border-bottom:1px solid rgba(226,192,138,.25)!important}
+.fathy-dose{color:#c2a97f!important}
+/* the report bar sits at the end of the page, never over a card */
+.rp-bar{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;
+  justify-content:center!important;flex-wrap:wrap;margin:22px auto 0!important;padding:16px 14px 4px!important;
+  border-top:1px solid rgba(255,255,255,.07)!important;opacity:1!important;transform:none!important}
+</style>
 </head>
 <body>
 <section hidden id="ms-activation" class="ms-activate"><p role="status"></p><button hidden class="ms-finish" type="button" onclick="this.parentNode.hidden=true">Close<span class="ms-ar" lang="ar" dir="rtl">اقفل</span></button></section>
